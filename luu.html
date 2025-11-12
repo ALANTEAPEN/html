@@ -37,49 +37,27 @@ section{display:none;padding:60px 8%;animation:fadeIn 0.5s ease;}
   background:linear-gradient(135deg,#ffffff,#f1f5f9);
   text-align:center;
 }
-.home-content h2{
-  font-size:2.6rem;
-  font-weight:700;
-  color:#1e293b;
-}
-.home-content h2 span{
-  color:#2563eb;
-}
+.home-content h2{font-size:2.6rem;font-weight:700;color:#1e293b;}
+.home-content h2 span{color:#2563eb;}
 .home-content p{
-  margin-top:15px;
-  font-size:1.1rem;
-  color:#475569;
-  line-height:1.6;
-  max-width:700px;
-  margin-left:auto;
-  margin-right:auto;
+  margin-top:15px;font-size:1.1rem;color:#475569;
+  line-height:1.6;max-width:700px;margin-left:auto;margin-right:auto;
 }
 .home-content .btn{
-  margin-top:25px;
-  background:#2563eb;
-  color:#fff;
-  padding:12px 30px;
-  border-radius:8px;
-  font-weight:600;
-  display:inline-block;
-  transition:0.3s;
+  margin-top:25px;background:#2563eb;color:#fff;
+  padding:12px 30px;border-radius:8px;font-weight:600;
+  display:inline-block;transition:0.3s;
 }
 .home-content .btn:hover{background:#1e40af;}
 
 /* ===== HIGHLIGHTS ===== */
 .highlights{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:25px;
-  margin-top:70px;
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:25px;margin-top:70px;
 }
 .highlight-box{
-  background:#ffffff;
-  border-radius:15px;
-  padding:25px;
-  width:280px;
-  text-align:center;
+  background:#ffffff;border-radius:15px;padding:25px;
+  width:280px;text-align:center;
   box-shadow:0 4px 12px rgba(0,0,0,0.05);
   transition:0.3s;
 }
@@ -87,26 +65,18 @@ section{display:none;padding:60px 8%;animation:fadeIn 0.5s ease;}
   transform:translateY(-5px);
   box-shadow:0 8px 16px rgba(0,0,0,0.1);
 }
-.highlight-box i{
-  font-size:35px;
-  color:#2563eb;
-  margin-bottom:12px;
-}
+.highlight-box i{font-size:35px;color:#2563eb;margin-bottom:12px;}
 
 /* ===== COURSES ===== */
 .course-list{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-  gap:25px;
-  margin-top:40px;
+  gap:25px;margin-top:40px;
 }
 .course-card{
-  background:#fff;
-  border-radius:12px;
-  padding:25px;
-  text-align:left;
-  box-shadow:0 4px 10px rgba(0,0,0,0.05);
-  transition:0.3s;
+  background:#fff;border-radius:12px;padding:25px;
+  text-align:left;box-shadow:0 4px 10px rgba(0,0,0,0.05);
+  transition:0.3s;position:relative;
 }
 .course-card:hover{
   transform:translateY(-5px);
@@ -114,29 +84,38 @@ section{display:none;padding:60px 8%;animation:fadeIn 0.5s ease;}
 }
 .course-card i{font-size:42px;color:#2563eb;margin-bottom:10px;}
 .course-meta{
-  font-size:0.9rem;
-  color:#475569;
-  background:#f1f5f9;
-  padding:10px;
-  border-radius:6px;
-  margin-top:10px;
+  font-size:0.9rem;color:#475569;
+  background:#f1f5f9;padding:10px;border-radius:6px;margin-top:10px;
+}
+.enroll-btn{
+  margin-top:20px;
+  width:100%;
+  background:#2563eb;
+  color:#fff;
+  border:none;
+  padding:12px;
+  border-radius:8px;
+  font-weight:600;
+  text-align:center;
+  transition:all 0.3s ease;
+}
+.enroll-btn:hover{
+  background:#1e40af;
+  transform:translateY(-2px);
+  box-shadow:0 4px 10px rgba(37,99,235,0.3);
 }
 
 /* ===== CLASSES ===== */
 .class-container{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:2rem;
-  margin-top:50px;
+  gap:2rem;margin-top:50px;
 }
 .class-card{
-  background:#fff;
-  border-radius:20px;
+  background:#fff;border-radius:20px;
   box-shadow:0 8px 20px rgba(0,0,0,0.08);
-  padding:2rem 1rem;
-  text-align:center;
-  transition:all 0.3s ease;
-  border:1px solid #eaeaea;
+  padding:2rem 1rem;text-align:center;
+  transition:all 0.3s ease;border:1px solid #eaeaea;
 }
 .class-card:hover{
   transform:translateY(-8px);
@@ -144,10 +123,8 @@ section{display:none;padding:60px 8%;animation:fadeIn 0.5s ease;}
   border-color:#3a7afe;
 }
 .class-card i{
-  font-size:60px;
-  color:#2563eb;
-  margin-bottom:15px;
-  transition:all 0.3s ease;
+  font-size:60px;color:#2563eb;
+  margin-bottom:15px;transition:all 0.3s ease;
 }
 .class-card:hover i{transform:scale(1.15);}
 .class-card h3{font-size:1.2rem;font-weight:600;color:#1e293b;}
@@ -238,13 +215,41 @@ footer{
 <section id="courses">
   <h2 style="text-align:center;">Our Popular Courses</h2>
   <div class="course-list">
-    <div class="course-card"><i class="fa-brands fa-html5"></i><h3>HTML & CSS Basics</h3><div class="course-meta"><b>Duration:</b> 4 Weeks<br><b>Fee:</b> ₹999</div></div>
-    <div class="course-card"><i class="fa-brands fa-node-js"></i><h3>Node.js Development</h3><div class="course-meta"><b>Duration:</b> 8 Weeks<br><b>Fee:</b> ₹1999</div></div>
-    <div class="course-card"><i class="fa-brands fa-python"></i><h3>Python for Beginners</h3><div class="course-meta"><b>Duration:</b> 5 Weeks<br><b>Fee:</b> ₹1299</div></div>
+
+    <div class="course-card">
+      <i class="fa-brands fa-html5"></i>
+      <h3>HTML & CSS Basics</h3>
+      <div class="course-meta">
+        <b>Duration:</b> 4 Weeks<br>
+        <b>Fee:</b> ₹999
+      </div>
+      <button class="enroll-btn" onclick="enrollCourse('HTML & CSS Basics')">Enroll Now</button>
+    </div>
+
+    <div class="course-card">
+      <i class="fa-brands fa-node-js"></i>
+      <h3>Node.js Development</h3>
+      <div class="course-meta">
+        <b>Duration:</b> 8 Weeks<br>
+        <b>Fee:</b> ₹1999
+      </div>
+      <button class="enroll-btn" onclick="enrollCourse('Node.js Development')">Enroll Now</button>
+    </div>
+
+    <div class="course-card">
+      <i class="fa-brands fa-python"></i>
+      <h3>Python for Beginners</h3>
+      <div class="course-meta">
+        <b>Duration:</b> 5 Weeks<br>
+        <b>Fee:</b> ₹1299
+      </div>
+      <button class="enroll-btn" onclick="enrollCourse('Python for Beginners')">Enroll Now</button>
+    </div>
+
   </div>
 </section>
 
-<!-- ===== CLASSES (Updated) ===== -->
+<!-- ===== CLASSES ===== -->
 <section id="classes">
   <h2 style="text-align:center;">Class Categories</h2>
   <div class="class-container" id="categoryList">
@@ -313,6 +318,11 @@ function showSection(id){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
+// Enroll button click
+function enrollCourse(courseName){
+  alert(`🎉 You have successfully enrolled in "${courseName}"!`);
+}
+
 const lessons={
   "Full Stack Development":[
     {title:"HTML & CSS Notes",notes:"Learn structure and design.",video:"sample.mp4"},
@@ -329,13 +339,11 @@ const lessons={
 };
 
 let currentCategory="";
-
 function openClassCategory(name){
   currentCategory=name;
   document.getElementById("categoryList").style.display="none";
   document.getElementById("optionSection").style.display="grid";
 }
-
 function showNotes(){
   const list=lessons[currentCategory];
   document.getElementById("optionSection").style.display="none";
@@ -347,7 +355,6 @@ function showNotes(){
       <div class='note-box'>${l.notes}</div>
     </div>`).join("");
 }
-
 function showVideos(){
   const list=lessons[currentCategory];
   document.getElementById("optionSection").style.display="none";
@@ -361,20 +368,28 @@ function showVideos(){
       </video>
     </div>`).join("");
 }
-
 function backToCategories(){
   document.getElementById("optionSection").style.display="none";
   document.getElementById("noteSection").style.display="none";
   document.getElementById("videoSection").style.display="none";
   document.getElementById("categoryList").style.display="grid";
 }
-
 function backToOptions(){
   document.getElementById("noteSection").style.display="none";
   document.getElementById("videoSection").style.display="none";
   document.getElementById("optionSection").style.display="grid";
 }
+   // Theme toggle functionality
+    const toggleBtn = document.querySelector(".theme-toggle");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      toggleBtn.innerHTML = isDark
+        ? '<i class="fa-solid fa-sun"></i> Light Mode'
+        : '<i class="fa-solid fa-moon"></i> Dark Mode';
+    });
 
+// Login check
 document.getElementById("loginForm").addEventListener("submit",e=>{
   e.preventDefault();
   const u=document.getElementById("username").value;
