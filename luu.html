@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EduLearn - Learn Professionally</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ===== GLOBAL STYLES ===== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Inter",sans-serif;}
+body{background:#f8fafc;color:#1e293b;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+button,a,.class-card,.course-card,.highlight-box{cursor:pointer;}
+
+/* ===== HEADER ===== */
+header{
+  position:sticky;top:0;z-index:10;
+  background:#fff;padding:15px 60px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.08);
+  display:flex;justify-content:space-between;align-items:center;
+}
+header h1{font-weight:700;color:#2563eb;font-size:1.6rem;cursor:pointer;}
+nav a{margin:0 14px;font-weight:600;color:#334155;transition:0.25s;}
+nav a:hover{color:#2563eb;}
+
+/* ===== SECTIONS ===== */
+section{display:none;padding:60px 8%;animation:fadeIn 0.5s ease;}
+.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(15px);}to{opacity:1;transform:translateY(0);}}
+
+/* ===== HOME ===== */
+.home{
+  padding:100px 8%;
+  background:linear-gradient(135deg,#ffffff,#f1f5f9);
+  text-align:center;
+}
+.home-content h2{
+  font-size:2.6rem;
+  font-weight:700;
+  color:#1e293b;
+}
+.home-content h2 span{
+  color:#2563eb;
+}
+.home-content p{
+  margin-top:15px;
+  font-size:1.1rem;
+  color:#475569;
+  line-height:1.6;
+  max-width:700px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.home-content .btn{
+  margin-top:25px;
+  background:#2563eb;
+  color:#fff;
+  padding:12px 30px;
+  border-radius:8px;
+  font-weight:600;
+  display:inline-block;
+  transition:0.3s;
+}
+.home-content .btn:hover{background:#1e40af;}
+
+/* ===== HIGHLIGHTS ===== */
+.highlights{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:25px;
+  margin-top:70px;
+}
+.highlight-box{
+  background:#ffffff;
+  border-radius:15px;
+  padding:25px;
+  width:280px;
+  text-align:center;
+  box-shadow:0 4px 12px rgba(0,0,0,0.05);
+  transition:0.3s;
+}
+.highlight-box:hover{
+  transform:translateY(-5px);
+  box-shadow:0 8px 16px rgba(0,0,0,0.1);
+}
+.highlight-box i{
+  font-size:35px;
+  color:#2563eb;
+  margin-bottom:12px;
+}
+
+/* ===== COURSES ===== */
+.course-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:25px;
+  margin-top:40px;
+}
+.course-card{
+  background:#fff;
+  border-radius:12px;
+  padding:25px;
+  text-align:left;
+  box-shadow:0 4px 10px rgba(0,0,0,0.05);
+  transition:0.3s;
+}
+.course-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 6px 14px rgba(0,0,0,0.1);
+}
+.course-card i{font-size:42px;color:#2563eb;margin-bottom:10px;}
+.course-meta{
+  font-size:0.9rem;
+  color:#475569;
+  background:#f1f5f9;
+  padding:10px;
+  border-radius:6px;
+  margin-top:10px;
+}
+
+/* ===== CLASSES ===== */
+.class-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:2rem;
+  margin-top:50px;
+}
+.class-card{
+  background:#fff;
+  border-radius:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+  padding:2rem 1rem;
+  text-align:center;
+  transition:all 0.3s ease;
+  border:1px solid #eaeaea;
+}
+.class-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 12px 25px rgba(0,0,0,0.15);
+  border-color:#3a7afe;
+}
+.class-card i{
+  font-size:60px;
+  color:#2563eb;
+  margin-bottom:15px;
+  transition:all 0.3s ease;
+}
+.class-card:hover i{transform:scale(1.15);}
+.class-card h3{font-size:1.2rem;font-weight:600;color:#1e293b;}
+.class-card p{font-size:0.9rem;color:#64748b;margin-top:6px;}
+.class-card:hover{
+  border:1px solid transparent;
+  background:linear-gradient(white,white) padding-box,
+             linear-gradient(90deg,#3a7afe,#00d2ff) border-box;
+}
+
+/* ===== NOTE & VIDEO SECTIONS ===== */
+.note-section,.video-section{text-align:center;display:none;}
+.note-card,.video-card{
+  background:#fff;border-radius:12px;
+  padding:25px;margin:20px auto;
+  box-shadow:0 4px 10px rgba(0,0,0,0.05);
+  max-width:650px;text-align:left;
+}
+.note-card h3,.video-card h3{color:#2563eb;margin-bottom:10px;}
+.note-box{
+  background:#f1f5f9;padding:14px;border-radius:6px;
+  color:#1e293b;line-height:1.6;
+}
+.video-card video{
+  width:100%;border-radius:10px;margin-top:12px;
+}
+.back-btn{
+  background:#2563eb;color:#fff;border:none;
+  padding:10px 22px;border-radius:8px;
+  cursor:pointer;font-weight:600;margin-top:25px;
+}
+.back-btn:hover{background:#1e40af;}
+
+/* ===== SIGN IN ===== */
+form{
+  background:#fff;border-radius:12px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+  width:320px;margin:40px auto;padding:30px;
+  text-align:center;
+}
+input{
+  width:100%;margin:10px 0;padding:10px;
+  border:1px solid #cbd5e1;border-radius:6px;
+}
+button{
+  width:100%;background:#2563eb;color:#fff;
+  border:none;padding:12px;border-radius:6px;
+  font-weight:600;cursor:pointer;transition:0.3s;
+}
+button:hover{background:#1e40af;}
+
+/* ===== FOOTER ===== */
+footer{
+  text-align:center;background:#fff;padding:20px;
+  color:#475569;font-size:0.9rem;
+  margin-top:50px;border-top:1px solid #e2e8f0;
+}
+</style>
+</head>
+
+<body>
+<header>
+  <h1 onclick="showSection('home')"><i class="fa-solid fa-graduation-cap"></i> EduLearn</h1>
+  <nav>
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('courses')">Courses</a>
+    <a onclick="showSection('classes')">Classes</a>
+    <a onclick="showSection('signin')">Sign In</a>
+  </nav>
+</header>
+
+<!-- ===== HOME ===== -->
+<section id="home" class="active home">
+  <div class="home-content">
+    <h2>Welcome to <span>EduLearn</span></h2>
+    <p>Master new skills with high-quality courses and expert-led classes designed for professionals and students alike.</p>
+    <a class="btn" onclick="showSection('courses')">Start Learning</a>
+  </div>
+
+  <div class="highlights">
+    <div class="highlight-box"><i class="fa-solid fa-book-open"></i><h3>Quality Notes</h3><p>Clear, concise study material for quick understanding.</p></div>
+    <div class="highlight-box"><i class="fa-solid fa-chalkboard-teacher"></i><h3>Expert Classes</h3><p>Interactive learning with experienced mentors.</p></div>
+    <div class="highlight-box"><i class="fa-solid fa-video"></i><h3>Video Tutorials</h3><p>Learn visually with step-by-step demonstrations.</p></div>
+  </div>
+</section>
+
+<!-- ===== COURSES ===== -->
+<section id="courses">
+  <h2 style="text-align:center;">Our Popular Courses</h2>
+  <div class="course-list">
+    <div class="course-card"><i class="fa-brands fa-html5"></i><h3>HTML & CSS Basics</h3><div class="course-meta"><b>Duration:</b> 4 Weeks<br><b>Fee:</b> ₹999</div></div>
+    <div class="course-card"><i class="fa-brands fa-node-js"></i><h3>Node.js Development</h3><div class="course-meta"><b>Duration:</b> 8 Weeks<br><b>Fee:</b> ₹1999</div></div>
+    <div class="course-card"><i class="fa-brands fa-python"></i><h3>Python for Beginners</h3><div class="course-meta"><b>Duration:</b> 5 Weeks<br><b>Fee:</b> ₹1299</div></div>
+  </div>
+</section>
+
+<!-- ===== CLASSES (Updated) ===== -->
+<section id="classes">
+  <h2 style="text-align:center;">Class Categories</h2>
+  <div class="class-container" id="categoryList">
+    <div class="class-card" onclick="openClassCategory('Full Stack Development')">
+      <i class="fa-solid fa-code"></i>
+      <h3>Full Stack Development</h3>
+      <p>Front-end & backend mastery</p>
+    </div>
+    <div class="class-card" onclick="openClassCategory('Data Science')">
+      <i class="fa-solid fa-database"></i>
+      <h3>Data Science</h3>
+      <p>Data analytics and ML concepts</p>
+    </div>
+    <div class="class-card" onclick="openClassCategory('Python Programming')">
+      <i class="fa-brands fa-python"></i>
+      <h3>Python Programming</h3>
+      <p>From basics to advanced OOP</p>
+    </div>
+  </div>
+
+  <!-- Notes & Video Options -->
+  <div class="class-container" id="optionSection" style="display:none;">
+    <div class="class-card" onclick="showNotes()">
+      <i class="fa-solid fa-book-open"></i>
+      <h3>Notes</h3>
+      <p>View study materials</p>
+    </div>
+    <div class="class-card" onclick="showVideos()">
+      <i class="fa-solid fa-video"></i>
+      <h3>Videos</h3>
+      <p>Watch tutorial lessons</p>
+    </div>
+    <button class="back-btn" onclick="backToCategories()">⬅ Back</button>
+  </div>
+
+  <div class="note-section" id="noteSection">
+    <h2 id="noteTitle"></h2>
+    <div id="noteList"></div>
+    <button class="back-btn" onclick="backToOptions()">⬅ Back</button>
+  </div>
+
+  <div class="video-section" id="videoSection">
+    <h2 id="videoTitle"></h2>
+    <div id="videoList"></div>
+    <button class="back-btn" onclick="backToOptions()">⬅ Back</button>
+  </div>
+</section>
+
+<!-- ===== SIGN IN ===== -->
+<section id="signin">
+  <h2 style="text-align:center;">Sign In</h2>
+  <form id="loginForm">
+    <input type="text" id="username" placeholder="Username" required />
+    <input type="password" id="password" placeholder="Password" required />
+    <button type="submit">Login</button>
+  </form>
+  <p id="message" style="text-align:center; margin-top:10px;"></p>
+</section>
+
+<footer>© 2025 EduLearn. All rights reserved.</footer>
+
+<script>
+function showSection(id){
+  document.querySelectorAll("section").forEach(sec=>sec.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+const lessons={
+  "Full Stack Development":[
+    {title:"HTML & CSS Notes",notes:"Learn structure and design.",video:"sample.mp4"},
+    {title:"Node.js Notes",notes:"Express setup and backend basics.",video:"sample.mp4"}
+  ],
+  "Data Science":[
+    {title:"Python Libraries",notes:"NumPy, Pandas, data cleaning.",video:"sample.mp4"},
+    {title:"Visualization",notes:"Matplotlib & Seaborn basics.",video:"sample.mp4"}
+  ],
+  "Python Programming":[
+    {title:"Intro to Python",notes:"Syntax, loops, functions.",video:"sample.mp4"},
+    {title:"Advanced Python",notes:"Modules, OOP concepts.",video:"sample.mp4"}
+  ]
+};
+
+let currentCategory="";
+
+function openClassCategory(name){
+  currentCategory=name;
+  document.getElementById("categoryList").style.display="none";
+  document.getElementById("optionSection").style.display="grid";
+}
+
+function showNotes(){
+  const list=lessons[currentCategory];
+  document.getElementById("optionSection").style.display="none";
+  document.getElementById("noteSection").style.display="block";
+  document.getElementById("noteTitle").textContent=currentCategory+" Notes";
+  document.getElementById("noteList").innerHTML=list.map(l=>`
+    <div class='note-card'>
+      <h3>${l.title}</h3>
+      <div class='note-box'>${l.notes}</div>
+    </div>`).join("");
+}
+
+function showVideos(){
+  const list=lessons[currentCategory];
+  document.getElementById("optionSection").style.display="none";
+  document.getElementById("videoSection").style.display="block";
+  document.getElementById("videoTitle").textContent=currentCategory+" Videos";
+  document.getElementById("videoList").innerHTML=list.map(l=>`
+    <div class='video-card'>
+      <h3>${l.title}</h3>
+      <video controls>
+        <source src='${l.video}' type='video/mp4'>
+      </video>
+    </div>`).join("");
+}
+
+function backToCategories(){
+  document.getElementById("optionSection").style.display="none";
+  document.getElementById("noteSection").style.display="none";
+  document.getElementById("videoSection").style.display="none";
+  document.getElementById("categoryList").style.display="grid";
+}
+
+function backToOptions(){
+  document.getElementById("noteSection").style.display="none";
+  document.getElementById("videoSection").style.display="none";
+  document.getElementById("optionSection").style.display="grid";
+}
+
+document.getElementById("loginForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const u=document.getElementById("username").value;
+  const p=document.getElementById("password").value;
+  const msg=document.getElementById("message");
+  if(u==="admin"&&p==="1234"){msg.textContent="✅ Login successful!";msg.style.color="#16a34a";}
+  else{msg.textContent="❌ Invalid username or password.";msg.style.color="#dc2626";}
+});
+</script>
+</body>
+</html>
